@@ -17,15 +17,26 @@ const tirandoTexto = () => {
   const removendoH1 = document.querySelector('.loading');
   removendoH1.remove();
 };
+const ErroApiErrado = () => {
+  const h1 = document.createElement('h1');
+  h1.classList.add('error');
+  h1.innerText = 'Algum erro ocorreu, recarregue a página e tente novamente';
+  sectionPaiProdutos.appendChild(h1);
+};
 
 const criarLista = async (produtoRequisitado) => {
-  textoRecarregandoPagina();
-  const listaDeProdutos = await fetchProductsList(produtoRequisitado);
-  tirandoTexto();
-  listaDeProdutos.forEach((produto) => {
-    const produtoNovo = createProductElement(produto);
-    sectionPaiProdutos.appendChild(produtoNovo);
-  });
+  try {
+    textoRecarregandoPagina();
+    const listaDeProdutos = await fetchProductsList(produtoRequisitado);
+    tirandoTexto();
+    listaDeProdutos.forEach((produto) => {
+      const produtoNovo = createProductElement(produto);
+      sectionPaiProdutos.appendChild(produtoNovo);
+    });
+  } catch (error) {
+    tirandoTexto();
+    ErroApiErrado();
+  }
 };
 
 window.onload = async () => {
