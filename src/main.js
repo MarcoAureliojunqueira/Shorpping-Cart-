@@ -1,5 +1,5 @@
 import { searchCep } from './helpers/cepFunctions';
-import { fetchProductsList } from './helpers/fetchFunctions';
+import { fetchProduct, fetchProductsList } from './helpers/fetchFunctions';
 import { createProductElement } from './helpers/shopFunctions';
 import './style.css';
 
@@ -41,4 +41,5 @@ const criarLista = async (produtoRequisitado) => {
 
 window.onload = async () => {
   await criarLista('computador');
+  console.log(await fetchProduct('MLB1405519561'));
 };

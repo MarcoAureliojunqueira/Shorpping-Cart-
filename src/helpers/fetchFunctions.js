@@ -1,5 +1,9 @@
-export const fetchProduct = () => {
-  // seu código aqui
+export const fetchProduct = async (produtoID) => {
+  if (!produtoID) throw new Error('ID não informado');
+
+  const resposta = await fetch(`https://api.mercadolibre.com/items/${produtoID}`);
+  const dados = await resposta.json();
+  return dados;
 };
 
 export const fetchProductsList = async (produto) => {
