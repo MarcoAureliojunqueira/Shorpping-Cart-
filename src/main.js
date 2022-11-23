@@ -1,6 +1,7 @@
 import { searchCep } from './helpers/cepFunctions';
 import { fetchProduct, fetchProductsList } from './helpers/fetchFunctions';
-import { createProductElement } from './helpers/shopFunctions';
+import { createProductElement, createCartProductElement } from './helpers/shopFunctions';
+import { saveCartID } from './helpers/cartFunctions';
 import './style.css';
 
 const sectionPaiProdutos = document.querySelector('.products');
@@ -38,8 +39,26 @@ const criarLista = async (produtoRequisitado) => {
     ErroApiErrado();
   }
 };
+const adicionarAoCarrinho = async (evento) => {
+  const id = evento.target.parentNode.firstChild.innerText;
+  saveCartID(id);
+  const carrinhoDeProdutos = document.getElementsByClassName('cart__products')[0];
+  const produtoRequisitado = await fetchProduct(id);
+  const li = createCartProductElement(produtoRequisitado);
+  carrinhoDeProdutos.appendChild(li);
+};
+
+const adicionarOsEscultadores = () => {
+  const Botoes = document.querySelectorAll('.product__add');
+  Botoes.forEach((botao) => {
+    botao.addEventListener('click', adicionarAoCarrinho);
+  });
+};
+
+// const recuperandoPesquisa = () =>
 
 window.onload = async () => {
-  await criarLista('computador');
+  await criarLista('Celular');
   console.log(await fetchProduct('MLB1405519561'));
+  adicionarOsEscultadores();
 };
