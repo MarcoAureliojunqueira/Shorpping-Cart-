@@ -1,10 +1,11 @@
 import { searchCep } from './helpers/cepFunctions';
 import { fetchProduct, fetchProductsList } from './helpers/fetchFunctions';
 import { createProductElement, createCartProductElement } from './helpers/shopFunctions';
-import { saveCartID } from './helpers/cartFunctions';
+import { saveCartID, getSavedCartIDs } from './helpers/cartFunctions';
 import './style.css';
 
 const sectionPaiProdutos = document.querySelector('.products');
+const carrinhoDeProdutos = document.getElementsByClassName('cart__products')[0];
 document.querySelector('.cep-button').addEventListener('click', searchCep);
 
 const textoRecarregandoPagina = () => {
@@ -42,7 +43,6 @@ const criarLista = async (produtoRequisitado) => {
 const adicionarAoCarrinho = async (evento) => {
   const id = evento.target.parentNode.firstChild.innerText;
   saveCartID(id);
-  const carrinhoDeProdutos = document.getElementsByClassName('cart__products')[0];
   const produtoRequisitado = await fetchProduct(id);
   const li = createCartProductElement(produtoRequisitado);
   carrinhoDeProdutos.appendChild(li);
@@ -55,10 +55,18 @@ const adicionarOsEscultadores = () => {
   });
 };
 
-// const recuperandoPesquisa = () =>
+const mantendoosProdutosdoCliente = () => {
+  const idsdoLocalStorge = getSavedCartIDs();
+  idsdoLocalStorge.map(async (id) => {
+    const ProdutosdoLocalStorse = await fetchProduct(id);
+    const liItem = createCartProductElement(ProdutosdoLocalStorse);
+    carrinhoDeProdutos.appendChild(liItem);
+  });
+};
 
 window.onload = async () => {
   await criarLista('Celular');
   console.log(await fetchProduct('MLB1405519561'));
   adicionarOsEscultadores();
+  mantendoosProdutosdoCliente();
 };
