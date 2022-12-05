@@ -46,6 +46,19 @@ export const getIdFromProduct = (product) => (
  * @param {Element} li - Elemento do produto a ser removido do carrinho.
  * @param {string} id - ID do produto a ser removido do carrinho.
  */
+export const somandoOsvaloresdoCarrinho = () => {
+  const totalPrice = document.querySelector('.total-price');
+  const produtosDoLocalStory = getSavedCartIDs();
+  const precos = produtosDoLocalStory.map(async (id) => {
+    const pegandoProduto = await fetchProduct(id);
+    return pegandoProduto.price;
+  });
+  Promise.all(precos).then((valores) => {
+    const soma = valores.reduce((acc, curr) => acc + curr, 0);
+    totalPrice.innerHTML = soma;
+  });
+};
+
 const removeCartProduct = (li, id) => {
   li.remove();
   removeCartID(id);
@@ -126,17 +139,4 @@ export const createProductElement = ({ id, title, thumbnail, price }) => {
   section.appendChild(cartButton);
 
   return section;
-};
-
-export const somandoOsvaloresdoCarrinho = () => {
-  const totalPrice = document.querySelector('.total-price');
-  const produtosDoLocalStory = getSavedCartIDs();
-  const precos = produtosDoLocalStory.map(async (id) => {
-    const pegandoProduto = await fetchProduct(id);
-    return pegandoProduto.price;
-  });
-  Promise.all(precos).then((valores) => {
-    const soma = valores.reduce((acc, curr) => acc + curr, 0);
-    totalPrice.innerHTML = soma;
-  });
 };
