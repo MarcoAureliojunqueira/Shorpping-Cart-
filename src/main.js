@@ -1,4 +1,4 @@
-import { getAddress, searchCep } from './helpers/cepFunctions';
+import { searchCep } from './helpers/cepFunctions';
 import { fetchProduct, fetchProductsList } from './helpers/fetchFunctions';
 import { createProductElement, createCartProductElement,
   somandoOsvaloresdoCarrinho } from './helpers/shopFunctions';
