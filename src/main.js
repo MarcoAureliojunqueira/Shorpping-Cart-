@@ -1,6 +1,7 @@
-import { searchCep } from './helpers/cepFunctions';
+import { getAddress, searchCep } from './helpers/cepFunctions';
 import { fetchProduct, fetchProductsList } from './helpers/fetchFunctions';
-import { createProductElement, createCartProductElement } from './helpers/shopFunctions';
+import { createProductElement, createCartProductElement,
+  somandoOsvaloresdoCarrinho } from './helpers/shopFunctions';
 import { saveCartID, getSavedCartIDs } from './helpers/cartFunctions';
 import './style.css';
 
@@ -46,6 +47,7 @@ const adicionarAoCarrinho = async (evento) => {
   const produtoRequisitado = await fetchProduct(id);
   const li = createCartProductElement(produtoRequisitado);
   carrinhoDeProdutos.appendChild(li);
+  somandoOsvaloresdoCarrinho();
 };
 
 const adicionarOsEscultadores = () => {
@@ -54,7 +56,7 @@ const adicionarOsEscultadores = () => {
     botao.addEventListener('click', adicionarAoCarrinho);
   });
 };
-
+// requisito 9
 const mantendoosProdutosdoCliente = () => {
   const idsdoLocalStorge = getSavedCartIDs();
   idsdoLocalStorge.map(async (id) => {
@@ -64,9 +66,13 @@ const mantendoosProdutosdoCliente = () => {
   });
 };
 
+// requisito 11
+document.querySelector('.cep-button').addEventListener('click', searchCep);
+
 window.onload = async () => {
   await criarLista('Celular');
-  console.log(await fetchProduct('MLB1405519561'));
+  //  console.log(await fetchProduct('MLB1405519561'));
   adicionarOsEscultadores();
   mantendoosProdutosdoCliente();
+  somandoOsvaloresdoCarrinho();
 };
